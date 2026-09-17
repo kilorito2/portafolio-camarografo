@@ -66,18 +66,22 @@ Ver `tasks/plan.md` para contexto/dependencias completas. Orden estricto, no sal
       (slug-based en vez de índice) + margen de parallax ampliado
 - [x] Verificado breakpoint 768px explícito (antes sin cubrir)
 
-## Fase 9 — Ship (agent-skills:ship) — en curso
-- [x] Build de producción limpio (npm run build)
-- [x] Lighthouse mobile (build de producción, vía chrome-devtools MCP):
-      Accessibility 100, SEO 100, Best Practices 77 (resto: cookies de
-      terceros de Cloudinary + llms.txt experimental, no aplicable)
+## Fase 9 — Ship (agent-skills:ship) ✅ GO
+- [x] Build de producción limpio (npm run build, TS strict)
+- [x] Lighthouse mobile: Accessibility 100, SEO 100, Best Practices 77
+      (resto: cookies de terceros de Cloudinary + llms.txt experimental,
+      no aplicable/no fixable desde el código)
 - [x] Performance trace real (4x CPU throttle, Fast 4G, mobile viewport):
       LCP 975ms, CLS 0.00 — fuertes Core Web Vitals
+- [x] Fan-out review (code-reviewer + security-auditor + test-engineer):
+      security 0 findings/GO; code-review 2 Important (tsconfig strict +
+      contraste del hero) + 4 Suggestions, todos corregidos; test-engineer
+      4 gaps reales, los 4 cerrados con tests nuevos (18 tests, 9 archivos)
 - [ ] Score numérico de Lighthouse Performance (0-100) — NO confirmado:
-      la herramienta de lighthouse_audit disponible excluye esa categoría;
-      haría falta el CLI de Lighthouse o PageSpeed Insights sobre una URL
-      pública ya deployada
-- [ ] Fan-out review (code-reviewer + security-auditor + test-engineer) —
-      corriendo en paralelo, pendiente de síntesis final
+      la herramienta disponible excluye esa categoría; haría falta el CLI
+      de Lighthouse o PageSpeed Insights sobre una URL pública ya deployada
 - [ ] Elegir hosting (Netlify/Vercel/GitHub Pages/otro) — decisión del usuario
 - [ ] Dominio propio (opcional) — decisión del usuario
+- [ ] Fotos reales del fotógrafo — reemplazar los frames del video usados
+      como placeholder en Selected Work/Approach (decisión ya tomada con
+      el usuario, ver src/lib/assets.ts)
