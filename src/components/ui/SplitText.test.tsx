@@ -5,25 +5,23 @@ import { SplitText } from "./SplitText"
 describe("SplitText", () => {
   const text = "Fotografío el instante antes de que la luz se vaya."
 
-  it("exposes the full sentence as a single accessible name, not word by word", () => {
+  it("keeps the full sentence as real, accessible text (not an aria-label on a bare <p>)", () => {
     render(<SplitText text={text} />)
-    // getByText no sirve acá: el texto está partido en spans hijos, no es
-    // el textContent directo de un único nodo. Se verifica el atributo.
-    expect(document.querySelector("[aria-label]")).toHaveAttribute("aria-label", text)
+    // aria-label en un <p> sin rol explícito es un atributo prohibido por
+    // spec (aria-prohibited-attr) — el texto real tiene que ser un nodo.
+    expect(document.querySelector(".sr-only")?.textContent).toBe(text)
   })
 
-  it("hides the individual word spans from assistive tech", () => {
+  it("hides the decorative word spans from assistive tech", () => {
     render(<SplitText text={text} />)
-    const words = document.querySelectorAll(".split-text-word")
-    expect(words.length).toBe(text.split(" ").length)
-    words.forEach((word) => expect(word).toHaveAttribute("aria-hidden", "true"))
+    const wrapper = document.querySelector('[aria-hidden="true"]')
+    const words = wrapper?.querySelectorAll(".split-text-word")
+    expect(words?.length).toBe(text.split(" ").length)
   })
 
   it("keeps the complete text content in the DOM regardless of animation state", () => {
     render(<SplitText text={text} />)
-    // Reconstruye el texto visible concatenando los spans, tal como lo vería
-    // un usuario sin CSS/JS — nunca debe faltar una palabra.
-    const container = document.querySelector("[aria-label]")
-    expect(container?.textContent?.replace(/\s+/g, " ").trim()).toBe(text)
+    const wrapper = document.querySelector('[aria-hidden="true"]')
+    expect(wrapper?.textContent?.replace(/\s+/g, " ").trim()).toBe(text)
   })
 })

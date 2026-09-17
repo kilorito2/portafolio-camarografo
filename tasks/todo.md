@@ -61,8 +61,10 @@ Ver `tasks/plan.md` para contexto/dependencias completas. Orden estricto, no sal
 - [x] Hero, SplitText, Contact, App (smoke + reduced-motion) — 8 tests, todos pasan
 - [x] ecc:react-test review: 1 fix de calidad de query (article role vs CSS class)
 
-## Fase 8 — Review final (agent-skills:review)
-- [ ] Revisión 5 ejes completa
+## Fase 8 — Review final (agent-skills:review) ✅
+- [x] Revisión 5 ejes — sin Critical; fix de acoplamiento frágil grid↔assets
+      (slug-based en vez de índice) + margen de parallax ampliado
+- [x] Verificado breakpoint 768px explícito (antes sin cubrir)
 
 ## Fase 9 — Ship (agent-skills:ship)
 - [ ] Checklist de deploy + Lighthouse + criterios SPEC.md §8
