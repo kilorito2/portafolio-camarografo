@@ -1,16 +1,18 @@
 import { useRef } from "react"
-import { useScrollCue } from "../../hooks/useScrollCue"
+import { useHeroIntro } from "../../hooks/useHeroIntro"
 import { useVideoVisibilityPause } from "../../hooks/useVideoVisibilityPause"
 import { heroVideo } from "../../lib/assets"
+import { SplitText } from "../ui/SplitText"
 import { GrainOverlay } from "./GrainOverlay"
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const subtitleRef = useRef<HTMLParagraphElement>(null)
   const cueRef = useRef<HTMLDivElement>(null)
 
   useVideoVisibilityPause(videoRef)
-  useScrollCue(cueRef, heroRef)
+  useHeroIntro(heroRef, ".split-text-word", subtitleRef, cueRef)
 
   return (
     <section ref={heroRef} className="relative h-screen w-full overflow-hidden bg-ink">
@@ -40,8 +42,12 @@ export function Hero() {
       <GrainOverlay />
 
       <div className="relative z-10 flex h-full flex-col justify-end px-gutter pb-28">
-        <h1 className="max-w-4xl font-serif text-display text-cream">Emilia Duarte</h1>
-        <p className="mt-4 max-w-sm font-sans text-lead text-fog">
+        <SplitText
+          as="h1"
+          text="Emilia Duarte"
+          className="max-w-4xl font-serif text-display text-cream"
+        />
+        <p ref={subtitleRef} className="mt-4 max-w-sm font-sans text-lead text-fog">
           Fotografía y dirección de fotografía.
         </p>
       </div>

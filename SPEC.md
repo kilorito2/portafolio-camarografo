@@ -87,21 +87,35 @@ public/
 
 ## 7. Secciones — contenido y criterios de aceptación
 
+**Orden de aparición en la página (decisión del usuario, post-lanzamiento inicial):**
+Hero → Statement → Approach → Selected Work → Contact → Footer. Los números de
+subsección de abajo (§7.1-§7.6) quedan en el orden original de esta spec por
+estabilidad de referencia — no reflejan el orden real en pantalla.
+
 ### 7.1 Hero
 **Contenido:** video full-bleed en loop (muted, autoplay, playsinline), overlay de grano
 de film sutil (CSS/SVG noise, opacity baja, no debe pixelar el video), nombre
 "Emilia Duarte" en serif editorial grande superpuesto, subtítulo corto ("Fotografía y
-dirección de fotografía" o similar), scroll cue animado (línea o chevron con loop sutil).
+dirección de fotografía" o similar), scroll cue animado (línea con loop sutil).
+
+**Intro anclada (decisión del usuario, post-lanzamiento inicial):** la sección se
+ancla (`ScrollTrigger` `pin: true`) un tramo extra de scroll (`end: "+=100%"`, scrub
+suave). El video sigue reproduciendo solo — no está atado al scroll. Mientras el
+visitante scrollea dentro de ese tramo, el nombre (palabra por palabra, vía
+`SplitText`) y el subtítulo van apareciendo; recién al completarse se libera el
+scroll normal hacia Statement. Implementado en `useHeroIntro` (reemplaza al
+`useScrollCue` original). Con `prefers-reduced-motion`, no hay pin ni scroll-jacking
+de ningún tipo: nombre y subtítulo están visibles de entrada, como una sección normal.
 
 **Aceptación:**
 - [ ] Video ocupa 100vh/100vw, `object-fit: cover`, sin barras negras.
 - [ ] Poster de fallback visible si el video no carga (`<video poster>`).
 - [ ] Overlay de grano no debe verse como banda opaca; debe leer como textura.
-- [ ] Nombre legible sobre cualquier frame del video (overlay oscuro/gradiente sutil
-      de contraste, no "genérico" — ligado a la paleta cálida).
-- [ ] Scroll cue anima en loop (CSS o GSAP) y desaparece/fadea al hacer scroll.
-- [ ] Con `prefers-reduced-motion: reduce`, el scroll cue no anima en loop infinito
-      (se muestra estático o con una sola transición sutil).
+- [ ] Nombre legible sobre cualquier frame del video (scrim de legibilidad: capa plana
+      + gradiente concentrado detrás del bloque de texto, no gradiente decorativo).
+- [ ] Scroll cue anima en loop sutil mientras el hero está anclado y desaparece.
+- [ ] Con `prefers-reduced-motion: reduce`, no hay pin: nombre/subtítulo visibles de
+      entrada, scroll cue sin loop infinito.
 - [ ] Video pausa si el tab pierde visibilidad (Page Visibility API) — performance.
 
 ### 7.2 Statement / Intro

@@ -13,6 +13,10 @@ class ResizeObserverStub {
 }
 window.ResizeObserver ??= ResizeObserverStub
 
+// ScrollTrigger con `pin: true` llama window.scrollTo al refrescar — jsdom
+// tampoco lo implementa ("Not implemented: window.scrollTo").
+window.scrollTo = () => {}
+
 Object.defineProperty(window, "matchMedia", {
   writable: true,
   value: (query: string) => ({

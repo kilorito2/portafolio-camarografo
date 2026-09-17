@@ -16,8 +16,8 @@ function App() {
       <main className="bg-ink">
         <Hero />
         <Statement />
-        <SelectedWork />
         <Approach />
+        <SelectedWork />
         <Contact />
       </main>
       <Footer />
