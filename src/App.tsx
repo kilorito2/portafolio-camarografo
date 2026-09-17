@@ -1,10 +1,17 @@
+import { Footer } from "./components/layout/Footer"
+import { Nav } from "./components/layout/Nav"
+
 function App() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-ink text-cream">
-      <p className="font-serif text-caption tracking-[0.14em] uppercase">
-        Emilia Duarte — en construcción
-      </p>
-    </main>
+    <>
+      <Nav />
+      <main className="flex min-h-screen items-center justify-center bg-ink pt-16 text-cream">
+        <p className="font-serif text-caption tracking-[0.14em] uppercase">
+          Secciones en construcción — Fase 5
+        </p>
+      </main>
+      <Footer />
+    </>
   )
 }
 
