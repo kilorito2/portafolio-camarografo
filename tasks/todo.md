@@ -3,19 +3,28 @@
 Ver `tasks/plan.md` para contexto/dependencias completas. Orden estricto, no saltear.
 
 ## Fase 0 — Setup
-- [ ] Scaffold Vite + React 18 + TS
-- [ ] Tailwind instalado y configurado (tokens vacíos)
-- [ ] GSAP + ScrollTrigger + Lenis instalados
-- [ ] ESLint + Vitest + RTL configurados
-- [ ] git init + commit inicial (confirmar con usuario)
-- [ ] Estructura de carpetas de SPEC.md §3 creada
+- [x] Scaffold Vite + React 18 + TS
+- [x] Tailwind instalado y configurado (tokens vacíos)
+- [x] GSAP + ScrollTrigger + Lenis instalados
+- [x] Oxlint (lint) + Vitest + RTL configurados — ver nota abajo sobre ESLint→oxlint
+- [x] git init + commit inicial (confirmado con usuario)
+- [x] Estructura de carpetas creada parcialmente — src/lib y src/styles con contenido
+      real; components/hooks se crean en Fase 5 al usarse (evitar carpetas vacías)
 
 ## Fase 1 — Assets (Cloudinary)
-- [ ] Video subido a Cloudinary
-- [ ] Variantes MP4/WebM + poster generadas
-- [ ] 4-6 imágenes placeholder Selected Work subidas
-- [ ] 1 imagen placeholder Approach subida
-- [ ] `src/lib/assets.ts` con URLs centralizadas
+- [x] Video subido a Cloudinary
+- [x] Variantes MP4/WebM (full + mobile 750w) + poster generadas
+- [x] 5 imágenes placeholder Selected Work — frames del propio video (ver nota:
+      cuota de generación IA agotada, decisión confirmada con el usuario)
+- [x] 1 imagen placeholder Approach — frame del video
+- [x] `src/lib/assets.ts` con URLs centralizadas
+
+**Notas de implementación (desvíos del plan original, decididos en curso):**
+- El scaffold actual de Vite trae **oxlint** en vez de ESLint por defecto; se
+  mantuvo así (más rápido, zero-config) en lugar de instalar ESLint aparte.
+- Cloudinary Free plan sin cuota de `image_generation` (50/50 usada) → los 6
+  placeholders son frames extraídos del hero video (distinto timestamp/crop
+  c/u) en vez de imágenes generadas por IA. Confirmado con el usuario.
 
 ## Fase 2 — Design direction (ecc:frontend-design-direction)
 - [ ] Paleta cálida como tokens Tailwind
