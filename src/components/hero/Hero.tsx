@@ -30,9 +30,13 @@ export function Hero() {
         <source src={heroVideo.mp4} type="video/mp4" />
       </video>
 
-      {/* Scrim: garantiza contraste del texto sin importar el frame del
-          video — color plano, no gradiente decorativo. */}
+      {/* Scrim base pareja + refuerzo concentrado detrás del bloque de
+          texto (abajo): el nombre tiene que ser legible sin importar qué
+          tan claro esté ese fotograma puntual del video — no es un
+          gradiente decorativo, es una scrim de legibilidad funcional
+          (mismo recurso que carteles de cine/streaming). */}
       <div aria-hidden="true" className="absolute inset-0 bg-ink/35" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink/80 to-transparent" />
       <GrainOverlay />
 
       <div className="relative z-10 flex h-full flex-col justify-end px-gutter pb-28">

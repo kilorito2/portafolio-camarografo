@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom/vitest"
 
-// jsdom no implementa matchMedia. motion-config.ts y useReducedMotion.ts lo
-// llaman en cada render — sin este mock, cualquier test que monte un
+// jsdom no implementa matchMedia. motion-config.ts lo llama en cada render
+// (vía useGsapContext) — sin este mock, cualquier test que monte un
 // componente con motion crashea con "matchMedia is not a function".
 // Default: prefers-reduced-motion NO matchea (comportamiento "normal").
 // Los tests que necesiten simular reduced-motion lo pisan puntualmente.

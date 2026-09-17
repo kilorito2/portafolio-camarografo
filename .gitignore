@@ -16,6 +16,9 @@ dist-ssr
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# Harness-internal session state (Claude Code), not project content
+.claude/
 .DS_Store
 *.suo
 *.ntvs*

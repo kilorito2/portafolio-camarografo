@@ -33,5 +33,9 @@ export function useLenis() {
       })
       gsap.ticker.lagSmoothing(0)
     }
+
+    // Sin cleanup a propósito: `lenis` es un singleton de por vida de la
+    // app (App nunca se desmonta en producción). Destruirlo acá rompería
+    // el double-invoke de React StrictMode en dev sin ganar nada en prod.
   }, [])
 }
