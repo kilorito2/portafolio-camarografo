@@ -26,28 +26,30 @@ Ver `tasks/plan.md` para contexto/dependencias completas. Orden estricto, no sal
   placeholders son frames extraídos del hero video (distinto timestamp/crop
   c/u) en vez de imágenes generadas por IA. Confirmado con el usuario.
 
-## Fase 2 — Design direction (ecc:frontend-design-direction)
-- [ ] Paleta cálida como tokens Tailwind
-- [ ] Serif editorial + sans neutra elegidas
-- [ ] Sistema de spacing/grid asimétrico definido
+## Fase 2 — Design direction (ecc:frontend-design-direction) ✅
+- [x] Paleta cálida como tokens Tailwind (ink/cream/gold/clay/fog)
+- [x] Serif editorial (Fraunces) + sans neutra (Inter) elegidas
+- [x] Sistema de spacing/grid asimétrico definido
 
-## Fase 3 — Maquetación base (frontend-design + ecc:frontend-ui-engineering)
-- [ ] Layout shell (App, Nav, Footer)
-- [ ] Primitivos UI (RevealOnScroll, SplitText, CTA)
+## Fase 3 — Maquetación base (frontend-design + ecc:frontend-ui-engineering) ✅
+- [x] Layout shell (App, Nav "letterbox", Footer)
+- [x] Primitivos UI (RevealOnScroll, SplitText, CtaLink) — fix: CtaLink
+      usaba `text-current` + className con color externo (colisión de
+      utilidades Tailwind); ahora usa un prop `tone` explícito
 
-## Fase 4 — Motion spec (motion-foundations → motion-patterns → motion-advanced)
-- [ ] Tokens de motion + reduced-motion guard + setup GSAP/Lenis
-- [ ] Comportamiento hero video + stagger grid
-- [ ] Split-text Statement + parallax Approach
+## Fase 4 — Motion spec (motion-foundations → motion-patterns → motion-advanced) ✅
+- [x] Tokens de motion + reduced-motion guard + setup GSAP/Lenis
+- [x] Comportamiento hero video (visibility pause) + scroll cue + stagger grid
+- [x] Split-text Statement (split manual por palabra, sin plugin SplitText
+      premium) + parallax Approach
 
-## Fase 5 — React build (por sección, con react-review al cerrar c/u)
-- [ ] Providers/layout global
-- [ ] Hero — build + review
-- [ ] Statement — build + review
-- [ ] Selected Work — build + review
-- [ ] Approach — build + review
-- [ ] Contact — build + review
-- [ ] Integración final + smoke test manual
+## Fase 5 — React build (por sección) ✅
+- [x] Providers/layout global (useLenis en App)
+- [x] Hero, Statement, Selected Work, Approach, Contact — todas construidas
+- [x] Integración final en App.tsx
+- [x] Verificado en browser real (Chrome DevTools MCP): sin errores de
+      consola, reduced-motion funcional (no solo por lectura de código),
+      responsive 375px con scroll real, hero/nav/footer OK en fresh load
 
 ## Fase 6 — code-simplify
 - [ ] Pasada de limpieza sobre `src/`

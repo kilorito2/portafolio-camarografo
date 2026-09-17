@@ -1,7 +1,8 @@
-import { useEffect, type RefObject } from "react"
-import { ensureGsapRegistered, gsap } from "../lib/gsap"
+import type { RefObject } from "react"
+import { gsap } from "../lib/gsap"
 import { motionConfig } from "../lib/motion-config"
 import { motionTokens } from "../lib/motion-tokens"
+import { useGsapContext } from "./useGsapContext"
 
 interface StaggerRevealOptions {
   stagger?: number
@@ -26,11 +27,11 @@ export function useStaggerReveal(
 ) {
   const { stagger = motionTokens.stagger.normal, distance = motionTokens.distance.md, start = "top 80%" } = options
 
-  useEffect(() => {
-    if (!containerRef.current || !motionConfig.shouldAnimate()) return
-    ensureGsapRegistered()
+  useGsapContext(
+    containerRef,
+    () => {
+      if (!motionConfig.shouldAnimate()) return
 
-    const ctx = gsap.context(() => {
       const items = gsap.utils.toArray<HTMLElement>(itemSelector, containerRef.current)
       if (items.length === 0) return
 
@@ -47,8 +48,7 @@ export function useStaggerReveal(
           once: true,
         },
       })
-    }, containerRef)
-
-    return () => ctx.revert()
-  }, [containerRef, itemSelector, stagger, distance, start])
+    },
+    [containerRef, itemSelector, stagger, distance, start],
+  )
 }

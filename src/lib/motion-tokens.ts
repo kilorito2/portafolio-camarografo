@@ -14,6 +14,8 @@ export const motionTokens = {
     // formato que GSAP acepta directo como string de ease.
     editorial: "cubic-bezier(0.22, 1, 0.36, 1)",
     linear: "none",
+    // Oscilación suave para loops (yoyo), no para reveals de una sola vez.
+    loop: "sine.inOut",
   },
   distance: {
     sm: 16,

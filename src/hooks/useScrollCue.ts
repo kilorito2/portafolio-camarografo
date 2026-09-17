@@ -1,7 +1,8 @@
-import { useEffect, type RefObject } from "react"
-import { ensureGsapRegistered, gsap } from "../lib/gsap"
+import type { RefObject } from "react"
+import { gsap } from "../lib/gsap"
 import { motionConfig } from "../lib/motion-config"
 import { motionTokens } from "../lib/motion-tokens"
+import { useGsapContext } from "./useGsapContext"
 
 /**
  * Scroll cue del hero: loop sutil vertical + fade al hacer scroll.
@@ -13,19 +14,14 @@ export function useScrollCue(
   cueRef: RefObject<HTMLElement | null>,
   heroRef: RefObject<HTMLElement | null>,
 ) {
-  useEffect(() => {
-    if (!cueRef.current || !heroRef.current) return
-    ensureGsapRegistered()
-
-    // gsap.context() ata todo lo creado acá (tweens + su ScrollTrigger) a
-    // este scope: ctx.revert() en el cleanup los destruye a todos sin
-    // tocar los ScrollTrigger de otras secciones.
-    const ctx = gsap.context(() => {
+  useGsapContext(
+    heroRef,
+    () => {
       if (motionConfig.shouldAnimate()) {
         gsap.to(cueRef.current, {
           y: 10,
-          duration: 1.4,
-          ease: "sine.inOut",
+          duration: motionTokens.duration.slow,
+          ease: motionTokens.ease.loop,
           repeat: -1,
           yoyo: true,
         })
@@ -41,8 +37,7 @@ export function useScrollCue(
           scrub: true,
         },
       })
-    }, heroRef)
-
-    return () => ctx.revert()
-  }, [cueRef, heroRef])
+    },
+    [cueRef, heroRef],
+  )
 }

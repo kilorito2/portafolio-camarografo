@@ -1,7 +1,8 @@
-import { useEffect, type RefObject } from "react"
-import { ensureGsapRegistered, gsap } from "../lib/gsap"
+import type { RefObject } from "react"
+import { gsap } from "../lib/gsap"
 import { motionConfig } from "../lib/motion-config"
 import { motionTokens } from "../lib/motion-tokens"
+import { useGsapContext } from "./useGsapContext"
 
 interface ParallaxOptions {
   distance?: number
@@ -26,11 +27,11 @@ export function useParallax(
 ) {
   const { distance = motionTokens.distance.lg } = options
 
-  useEffect(() => {
-    if (!containerRef.current || !targetRef.current || !motionConfig.shouldAnimate()) return
-    ensureGsapRegistered()
+  useGsapContext(
+    containerRef,
+    () => {
+      if (!targetRef.current || !motionConfig.shouldAnimate()) return
 
-    const ctx = gsap.context(() => {
       gsap.fromTo(
         targetRef.current,
         { y: -distance },
@@ -45,8 +46,7 @@ export function useParallax(
           },
         },
       )
-    }, containerRef)
-
-    return () => ctx.revert()
-  }, [containerRef, targetRef, distance])
+    },
+    [containerRef, targetRef, distance],
+  )
 }
