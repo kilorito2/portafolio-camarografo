@@ -1,5 +1,10 @@
 import { Footer } from "./components/layout/Footer"
 import { Nav } from "./components/layout/Nav"
+import { Hero } from "./components/hero/Hero"
+import { Approach } from "./components/sections/Approach"
+import { Contact } from "./components/sections/Contact"
+import { SelectedWork } from "./components/sections/SelectedWork"
+import { Statement } from "./components/sections/Statement"
 import { useLenis } from "./hooks/useLenis"
 
 function App() {
@@ -8,10 +13,12 @@ function App() {
   return (
     <>
       <Nav />
-      <main className="flex min-h-screen items-center justify-center bg-ink pt-16 text-cream">
-        <p className="font-serif text-caption tracking-[0.14em] uppercase">
-          Secciones en construcción — Fase 5
-        </p>
+      <main className="bg-ink">
+        <Hero />
+        <Statement />
+        <SelectedWork />
+        <Approach />
+        <Contact />
       </main>
       <Footer />
     </>

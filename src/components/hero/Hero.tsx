@@ -1,0 +1,52 @@
+import { useRef } from "react"
+import { useScrollCue } from "../../hooks/useScrollCue"
+import { useVideoVisibilityPause } from "../../hooks/useVideoVisibilityPause"
+import { heroVideo } from "../../lib/assets"
+import { GrainOverlay } from "./GrainOverlay"
+
+export function Hero() {
+  const heroRef = useRef<HTMLElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const cueRef = useRef<HTMLDivElement>(null)
+
+  useVideoVisibilityPause(videoRef)
+  useScrollCue(cueRef, heroRef)
+
+  return (
+    <section ref={heroRef} className="relative h-screen w-full overflow-hidden bg-ink">
+      <video
+        ref={videoRef}
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover"
+        autoPlay
+        muted
+        loop
+        playsInline
+        poster={heroVideo.poster}
+      >
+        <source media="(max-width: 767px)" src={heroVideo.webmMobile} type="video/webm" />
+        <source media="(max-width: 767px)" src={heroVideo.mp4Mobile} type="video/mp4" />
+        <source src={heroVideo.webm} type="video/webm" />
+        <source src={heroVideo.mp4} type="video/mp4" />
+      </video>
+
+      {/* Scrim: garantiza contraste del texto sin importar el frame del
+          video — color plano, no gradiente decorativo. */}
+      <div aria-hidden="true" className="absolute inset-0 bg-ink/35" />
+      <GrainOverlay />
+
+      <div className="relative z-10 flex h-full flex-col justify-end px-gutter pb-28">
+        <h1 className="max-w-4xl font-serif text-display text-cream">Emilia Duarte</h1>
+        <p className="mt-4 max-w-sm font-sans text-lead text-fog">
+          Fotografía y dirección de fotografía.
+        </p>
+      </div>
+
+      <div
+        ref={cueRef}
+        aria-hidden="true"
+        className="absolute bottom-10 left-1/2 z-10 h-12 w-px -translate-x-1/2 bg-cream/60"
+      />
+    </section>
+  )
+}
