@@ -25,8 +25,8 @@ export function Approach() {
             src={approachImage.url}
             alt={approachImage.alt}
             loading="lazy"
-            className="absolute inset-x-0 h-[130%] w-full object-cover"
-            style={{ top: "-15%" }}
+            className="absolute inset-x-0 h-[140%] w-full object-cover"
+            style={{ top: "-20%" }}
           />
         </div>
       </div>

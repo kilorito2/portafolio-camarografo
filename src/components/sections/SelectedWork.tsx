@@ -4,16 +4,18 @@ import { workProjects } from "../../lib/assets"
 
 /**
  * Layout asimétrico deliberado (no un grid uniforme de cards idénticas):
- * cada proyecto tiene su propio span/aspect ratio/offset, en el mismo
- * orden que `workProjects`.
+ * cada proyecto tiene su propio span/aspect ratio/offset. Keyeado por
+ * `slug`, no por posición — reordenar `workProjects` en assets.ts no
+ * desincroniza el layout de cada item.
  */
-const LAYOUT = [
-  { span: "md:col-span-7", aspect: "aspect-[3/4]" },
-  { span: "md:col-span-5 md:mt-20", aspect: "aspect-[4/3]" },
-  { span: "md:col-span-4", aspect: "aspect-[3/4]" },
-  { span: "md:col-span-8", aspect: "aspect-video" },
-  { span: "md:col-span-6 md:col-start-4 md:mt-12", aspect: "aspect-[4/3]" },
-] as const
+const LAYOUT_BY_SLUG: Record<string, { span: string; aspect: string }> = {
+  "sombras-largas": { span: "md:col-span-7", aspect: "aspect-[3/4]" },
+  "rio-interior": { span: "md:col-span-5 md:mt-20", aspect: "aspect-[4/3]" },
+  contraluz: { span: "md:col-span-4", aspect: "aspect-[3/4]" },
+  "estado-de-espera": { span: "md:col-span-8", aspect: "aspect-video" },
+  "polvo-de-sol": { span: "md:col-span-6 md:col-start-4 md:mt-12", aspect: "aspect-[4/3]" },
+}
+const DEFAULT_LAYOUT = { span: "md:col-span-6", aspect: "aspect-[4/3]" }
 
 export function SelectedWork() {
   const gridRef = useRef<HTMLDivElement>(null)
@@ -25,8 +27,8 @@ export function SelectedWork() {
       <h2 className="mb-16 font-serif text-h1 text-cream">Selected Work</h2>
 
       <div ref={gridRef} className="grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-12">
-        {workProjects.map((project, i) => {
-          const layout = LAYOUT[i] ?? LAYOUT[0]
+        {workProjects.map((project) => {
+          const layout = LAYOUT_BY_SLUG[project.slug] ?? DEFAULT_LAYOUT
           return (
             <article key={project.slug} className={`work-item ${layout.span}`}>
               <div className={`overflow-hidden bg-ink-soft ${layout.aspect}`}>

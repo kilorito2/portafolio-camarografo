@@ -51,11 +51,15 @@ Ver `tasks/plan.md` para contexto/dependencias completas. Orden estricto, no sal
       consola, reduced-motion funcional (no solo por lectura de código),
       responsive 375px con scroll real, hero/nav/footer OK en fresh load
 
-## Fase 6 — code-simplify
-- [ ] Pasada de limpieza sobre `src/`
+## Fase 6 — code-simplify ✅
+- [x] Removido RevealOnScroll.tsx (dead code, nunca importado)
+- [x] Extraído useGsapContext (boilerplate duplicado en 3 hooks)
+- [x] Fix: duration/ease hardcodeados en useScrollCue → motion-tokens.ts
 
-## Fase 7 — Tests (agent-skills:test + ecc:react-test)
-- [ ] Tests de componentes críticos (SPEC.md §5)
+## Fase 7 — Tests (agent-skills:test + ecc:react-test) ✅
+- [x] Mocks de matchMedia + ResizeObserver (ausentes en jsdom) en setup.ts
+- [x] Hero, SplitText, Contact, App (smoke + reduced-motion) — 8 tests, todos pasan
+- [x] ecc:react-test review: 1 fix de calidad de query (article role vs CSS class)
 
 ## Fase 8 — Review final (agent-skills:review)
 - [ ] Revisión 5 ejes completa
