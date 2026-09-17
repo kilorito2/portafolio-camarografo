@@ -1,7 +1,10 @@
 import { Footer } from "./components/layout/Footer"
 import { Nav } from "./components/layout/Nav"
+import { useLenis } from "./hooks/useLenis"
 
 function App() {
+  useLenis()
+
   return (
     <>
       <Nav />
